@@ -1,47 +1,169 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2775.2">
-  <style type="text/css">
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.0px 'Geeza Pro'; color: #000000; color: rgba(0, 0, 0, 0.85); -webkit-text-stroke: rgba(0, 0, 0, 0.85)}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
-    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
-    p.p5 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.0px 'Helvetica Neue'; color: #000000; color: rgba(0, 0, 0, 0.85); -webkit-text-stroke: rgba(0, 0, 0, 0.85)}
-    p.p8 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
-    li.li7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times}
-    span.s1 {font-kerning: none}
-    span.s2 {font-kerning: none; background-color: #b3b3b3}
-    span.s3 {font: 12.0px Times; font-kerning: none; color: #000000; -webkit-text-stroke: 0px #000000}
-    ul.ul1 {list-style-type: disc}
-  </style>
+<meta charset="utf-8">
+<title>Pixel Water</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pixel Water">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px Times; -webkit-text-stroke: #000000"><span class="s1"><b>PIXEL WATER</b></span></h1>
-<p class="p2"><span class="s2">عربي</span></p>
-<p class="p3"><span class="s1">0 / 2500</span></p>
-<p class="p4"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1">0%</span></p>
-<p class="p3"><span class="s1">NEXT SIP--:--</span></p>
-<p class="p3"><span class="s1">DOSE250</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p3"><span class="s1">WEATHER TODAY</span></p>
-<p class="p6"><span class="s2">NORMAL</span><span class="s3"> </span><span class="s2">HOT</span><span class="s3"> </span><span class="s2">VERY HOT</span></p>
-<p class="p5"><span class="s1"></span><br></p>
-<p class="p6"><span class="s2">250</span></p>
-<p class="p6"><span class="s2">+150</span><span class="s3"> </span><span class="s2">+200</span><span class="s3"> </span><span class="s2">+300</span></p>
-<p class="p3"><span class="s1">250</span></p>
-<p class="p6"><span class="s2">ADD</span></p>
-<p class="p6"><span class="s2">UNDO LAST</span></p>
-<p class="p3"><span class="s1">TODAY'S LOG</span></p>
-<ul class="ul1">
-  <li class="li7"></li>
-</ul>
-<p class="p8"><span class="s1">© 2026 OMAR ROUSHDY. All rights reserved.</span></p>
-<p class="p6"><span class="s2">TODAY</span><span class="s3"> </span><span class="s2">STATS</span><span class="s3"> </span><span class="s2">SETUP</span></p>
+<main class="app">
+
+  <header class="top">
+    <img data-sprite="drop" data-scale="3" alt="">
+    <h1 data-i18n="appName">PIXEL WATER</h1>
+    <button class="btn lang" id="langBtn" aria-label="Language / اللغة">عربي</button>
+  </header>
+
+  <div id="msg" class="box msg" hidden></div>
+
+  <!-- ============ TODAY ============ -->
+  <section id="screen-today">
+    <div class="box center">
+      <canvas id="bottle" aria-label="Water bottle showing today's progress"></canvas>
+      <div class="big num" id="amount">0 / 2500</div>
+      <div class="seg" id="seg" aria-hidden="true"></div>
+      <div id="pct" class="dim">0%</div>
+    </div>
+
+    <div class="box">
+      <div class="row"><span class="dim" data-i18n="nextSip">NEXT SIP</span><span id="nextTime" class="hl num">--:--</span></div>
+      <div class="row"><span class="dim" data-i18n="dose">DOSE</span><span id="doseNow" class="hl num">250</span></div>
+      <p id="status" class="status"></p>
+    </div>
+
+    <div class="box">
+      <div class="dim" data-i18n="weather">WEATHER TODAY</div>
+      <div class="btnrow weather" id="hotRow">
+        <button class="btn wx" data-hot="0"><img data-sprite="cloud" data-scale="3" data-ink="#050818" alt=""><span data-i18n="wxNormal">NORMAL</span></button>
+        <button class="btn wx" data-hot="1"><img data-sprite="sun" data-scale="3" data-ink="#050818" alt=""><span data-i18n="wxHot">HOT</span></button>
+        <button class="btn wx" data-hot="2"><span class="ic"><img data-sprite="sun" data-scale="3" data-ink="#050818" alt=""><img data-sprite="sun" data-scale="3" data-ink="#050818" alt=""></span><span data-i18n="wxVeryHot">VERY HOT</span></button>
+      </div>
+      <p id="hotNote" class="small"></p>
+    </div>
+
+    <div class="box">
+      <button class="btn primary wide" id="addDose"><img data-sprite="plus" data-scale="3" data-ink="#050818" alt=""> <span id="addDoseLbl" class="num">250</span></button>
+      <div class="btnrow">
+        <button class="btn" data-add="150">+150</button>
+        <button class="btn" data-add="200">+200</button>
+        <button class="btn" data-add="300">+300</button>
+      </div>
+      <div class="stepper">
+        <button class="btn sq" id="cMinus" aria-label="Less"><img data-sprite="minus" data-scale="3" data-ink="#050818" alt=""></button>
+        <div class="val num" id="cVal">250</div>
+        <button class="btn sq" id="cPlus" aria-label="More"><img data-sprite="plus" data-scale="3" data-ink="#050818" alt=""></button>
+        <button class="btn alt" id="cAdd" data-i18n="add">ADD</button>
+      </div>
+      <button class="btn ghost wide" id="undo"><img data-sprite="undo" data-scale="2" data-ink="#e8f4ff" alt=""> <span data-i18n="undo">UNDO LAST</span></button>
+    </div>
+
+    <div class="box">
+      <div class="dim" data-i18n="log">TODAY'S LOG</div>
+      <ul id="log" class="log"></ul>
+    </div>
+
+    <div id="installHint" class="box hint" hidden>
+      <span data-i18n="installHint">INSTALL ME: tap Share in Safari, then "Add to Home Screen".</span>
+      <button class="btn ghost" id="hideHint" data-i18n="ok">OK</button>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section id="screen-stats" hidden>
+    <div class="box">
+      <div class="dim" data-i18n="last7">LAST 7 DAYS</div>
+      <div id="chart" class="chart"></div>
+      <div class="legend dim"><span class="dash"></span> <span data-i18n="legendGoal">= YOUR GOAL</span></div>
+    </div>
+    <div class="box">
+      <div class="row"><span class="dim" data-i18n="average">AVERAGE</span><span id="stAvg" class="hl num">0</span></div>
+      <div class="row"><span class="dim" data-i18n="streak">GOAL STREAK</span><span id="stStreak" class="hl num">0</span></div>
+      <div class="row"><span class="dim" data-i18n="best">BEST DAY</span><span id="stBest" class="hl num">0</span></div>
+    </div>
+  </section>
+
+  <!-- ============ SETUP ============ -->
+  <section id="screen-setup" hidden>
+    <div class="box">
+      <div class="dim" data-i18n="dailyGoal">DAILY GOAL</div>
+      <div class="stepper">
+        <button class="btn sq" id="gMinus" aria-label="Lower goal"><img data-sprite="minus" data-scale="3" data-ink="#050818" alt=""></button>
+        <div class="val num" id="gVal">2.5 L</div>
+        <button class="btn sq" id="gPlus" aria-label="Raise goal"><img data-sprite="plus" data-scale="3" data-ink="#050818" alt=""></button>
+      </div>
+      <div class="dim top-gap" data-i18n="wake">WAKE UP</div>
+      <div class="stepper">
+        <button class="btn sq" id="wMinus" aria-label="Wake earlier"><img data-sprite="minus" data-scale="3" data-ink="#050818" alt=""></button>
+        <div class="val num" id="wVal">08:00</div>
+        <button class="btn sq" id="wPlus" aria-label="Wake later"><img data-sprite="plus" data-scale="3" data-ink="#050818" alt=""></button>
+      </div>
+      <div class="dim" data-i18n="bed">BED TIME</div>
+      <div class="stepper">
+        <button class="btn sq" id="sMinus" aria-label="Bed earlier"><img data-sprite="minus" data-scale="3" data-ink="#050818" alt=""></button>
+        <div class="val num" id="sVal">23:00</div>
+        <button class="btn sq" id="sPlus" aria-label="Bed later"><img data-sprite="plus" data-scale="3" data-ink="#050818" alt=""></button>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="dim" data-i18n="hotExtra">HOT DAY EXTRA WATER</div>
+      <div class="row top-gap"><span class="dim" data-i18n="wxHot">HOT</span><span class="hl num" id="hot1Val">+500</span></div>
+      <div class="stepper">
+        <button class="btn sq" id="h1Minus" aria-label="Less"><img data-sprite="minus" data-scale="3" data-ink="#050818" alt=""></button>
+        <div class="val"></div>
+        <button class="btn sq" id="h1Plus" aria-label="More"><img data-sprite="plus" data-scale="3" data-ink="#050818" alt=""></button>
+      </div>
+      <div class="row"><span class="dim" data-i18n="wxVeryHot">VERY HOT</span><span class="hl num" id="hot2Val">+1000</span></div>
+      <div class="stepper">
+        <button class="btn sq" id="h2Minus" aria-label="Less"><img data-sprite="minus" data-scale="3" data-ink="#050818" alt=""></button>
+        <div class="val"></div>
+        <button class="btn sq" id="h2Plus" aria-label="More"><img data-sprite="plus" data-scale="3" data-ink="#050818" alt=""></button>
+      </div>
+      <p class="small" data-i18n="hotExplain">Pick HOT or VERY HOT on the Today screen and your goal goes up by these amounts for that day only. These are rough starting values, not medical rules.</p>
+    </div>
+
+    <div class="box">
+      <div class="dim" data-i18n="yourPlan">YOUR PLAN</div>
+      <div id="planSummary" class="hl plan-sum num"></div>
+      <div id="planTimes" class="times num"></div>
+      <p id="planWarn" class="warn" hidden></p>
+      <p class="small" data-i18n="planWhy">Small, regular sips are used so your body can actually absorb the water instead of passing it straight through. The last reminder comes 1 hour before bed.</p>
+    </div>
+
+    <div class="box">
+      <div class="dim" data-i18n="reminders">REMINDERS</div>
+      <button class="btn primary wide" id="enableAlerts"><img data-sprite="bell" data-scale="3" data-ink="#050818" alt=""> <span id="alertLbl">ALERTS: OFF</span></button>
+      <p class="small" id="alertNote"></p>
+      <button class="btn alt wide" id="icsBtn" data-i18n="getCal">GET CALENDAR REMINDERS</button>
+      <p class="small" data-i18n="calNote">Calendar reminders are the reliable option on iPhone: they ring even when this app is closed. Open the file, choose "Add All", and pick a calendar. They use your normal-day plan.</p>
+    </div>
+
+    <div class="box">
+      <div class="dim" data-i18n="data">DATA</div>
+      <button class="btn ghost wide" id="resetBtn" data-i18n="erase">ERASE ALL DATA</button>
+      <p class="small" data-i18n="dataNote">Everything is stored only on this phone.</p>
+    </div>
+  </section>
+
+  <p class="legal">&copy; 2026 Omar Roushdy. All rights reserved.</p>
+
+</main>
+
+<nav class="tabs" aria-label="Main">
+  <button class="tab on" data-tab="today"><img data-sprite="home" data-scale="3" alt=""><span data-i18n="tabToday">TODAY</span></button>
+  <button class="tab" data-tab="stats"><img data-sprite="bars" data-scale="3" alt=""><span data-i18n="tabStats">STATS</span></button>
+  <button class="tab" data-tab="setup"><img data-sprite="gear" data-scale="3" alt=""><span data-i18n="tabSetup">SETUP</span></button>
+</nav>
+
+<script src="app.js"></script>
 </body>
 </html>
