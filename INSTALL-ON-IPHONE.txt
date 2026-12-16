@@ -1,0 +1,52 @@
+PIXEL WATER - install on iPhone
+================================
+
+This is a "web app" (PWA). Apple does not allow installing it by copying files
+to the phone. You put the folder on a free web host once, open the link in
+Safari, and add it to your Home Screen. After that it works offline.
+
+STEP 1 - Put the folder online (free, ~2 minutes)
+  Easiest: Netlify Drop
+   1. On a computer, unzip PixelWater-app.zip.
+   2. Go to https://app.netlify.com/drop (free account needed).
+   3. Drag the unzipped "pixelwater-app" FOLDER onto the page.
+   4. Copy the https:// link it gives you.
+  Alternative: GitHub Pages or Cloudflare Pages (upload the same files).
+  It MUST be https:// (notifications and offline mode need it).
+
+STEP 2 - Add it to your iPhone
+   1. Open the link in SAFARI (not Chrome or another browser).
+   2. Tap the Share button (square with an up arrow).
+   3. Scroll down, tap "Add to Home Screen".
+   4. Name it "Pixel Water", tap Add.
+   5. Open it from the new pixel-drop icon on your Home Screen.
+
+NEW IN THIS VERSION
+   - Language: tap the button at the top right (EN / عربي). On a phone set to
+     Arabic the app starts in Arabic. The Arabic text uses a pixel-style font.
+   - Hot days: on the TODAY screen pick NORMAL / HOT / VERY HOT. The goal for
+     that day only goes up (+500 / +1000 ml by default, adjustable in SETUP).
+     The extra water comes as more sips, never bigger sips (max 300 ml each).
+     It switches back to normal tomorrow.
+
+STEP 3 - First-time setup (SETUP tab)
+   - Set your daily goal in litres (+/- 0.25 L).
+   - Set wake-up and bed times.
+   - Tap "GET CALENDAR REMINDERS", open the file, tap "Add All".
+     This is the reliable way to get sip reminders on iPhone.
+   - Optional: tap "ALERTS: OFF" to allow notifications (needs iOS 16.4+
+     and the app opened from the Home Screen).
+
+IMPORTANT LIMITS
+   - A web app cannot wake itself when closed, so in-app alerts only fire
+     while it is open or recently used. Calendar reminders cover that gap.
+   - Calendar reminders use your NORMAL-day plan (they cannot know the weather).
+     In-app alerts do follow the hot-day plan.
+   - Calendar reminders use the dose/times in force when you exported them.
+     If you change goal or times, export again and delete the old events.
+   - Data is stored only on this phone. Deleting the app from the Home
+     Screen or clearing Safari website data erases it.
+   - If you update the app files on your host, close and reopen the app (twice
+     if needed) so the phone picks up the new version.
+   - This is a general-wellness tool, not medical advice. If a doctor has
+     given you a fluid target, follow that instead.

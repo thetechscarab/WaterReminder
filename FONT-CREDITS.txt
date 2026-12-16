@@ -1,0 +1,11 @@
+Font credits
+============
+Press Start 2P - Copyright 2012 The Press Start 2P Project Authors
+Handjet        - Copyright 2018 The Handjet Project Authors
+                 (https://github.com/rosettatype/Handjet/)
+
+Both are licensed under the SIL Open Font License, Version 1.1.
+The full license texts are in the fonts folder:
+  fonts/OFL-Press-Start-2P.txt
+  fonts/OFL-Handjet.txt
+Keep these files when you copy or host the fonts.
